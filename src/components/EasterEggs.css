@@ -1,0 +1,125 @@
+.easter-flake {
+  position: fixed;
+  left: 14px;
+  bottom: 14px;
+  z-index: 90;
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.35);
+  transition: color var(--transition), transform var(--transition);
+  padding: 8px;
+  border-radius: 50%;
+}
+.easter-flake:hover {
+  color: var(--gold-light);
+  transform: scale(1.4) rotate(20deg);
+}
+
+.easter-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 100px;
+  transform: translateX(-50%);
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-soft));
+  color: var(--burgundy-dark);
+  font-weight: 700;
+  box-shadow: 0 8px 30px rgba(212, 175, 55, 0.5);
+  z-index: 150;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.easter-panel {
+  max-width: 640px;
+  margin: 0 auto;
+}
+.easter-panel__title {
+  font-family: var(--font-display);
+  color: var(--gold-light);
+  font-size: 1.4rem;
+  margin-bottom: 6px;
+}
+.easter-panel__hint {
+  font-size: 0.85rem;
+  color: rgba(253, 246, 227, 0.6);
+  margin-bottom: 18px;
+}
+
+.easter-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.easter-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  background: rgba(0, 0, 0, 0.2);
+  transition: border-color var(--transition), background var(--transition);
+  opacity: 0.7;
+}
+.easter-list li.is-done {
+  border-color: var(--gold);
+  background: rgba(212, 175, 55, 0.1);
+  opacity: 1;
+}
+.easter-list__mark { font-size: 1.1rem; }
+.easter-list__label {
+  color: var(--cream);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.easter-list__hint {
+  color: rgba(253, 246, 227, 0.55);
+  font-size: 0.8rem;
+  margin-top: 2px;
+}
+
+.party-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.party-confetti {
+  position: absolute;
+  top: -20px;
+  width: 10px;
+  height: 16px;
+  border-radius: 3px;
+  animation: partyFall 3s linear infinite;
+}
+
+@keyframes partyFall {
+  to { transform: translateY(110vh) rotate(720deg); }
+}
+
+.party-message {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 5vw, 2.6rem);
+  color: var(--gold-light);
+  text-shadow: 0 0 30px var(--gold);
+  background: rgba(43, 7, 16, 0.9);
+  padding: 20px 40px;
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--gold);
+  white-space: nowrap;
+  text-align: center;
+  animation: messagePulse 1.5s ease-in-out infinite;
+}
+
+@keyframes messagePulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.04); }
+}

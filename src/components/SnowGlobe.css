@@ -1,0 +1,101 @@
+.globe-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  perspective: 900px;
+}
+
+.globe {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+  transition: transform 0.15s linear;
+}
+.globe:active { cursor: grabbing; }
+
+.globe__glass {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.3), rgba(180, 220, 255, 0.08) 60%, rgba(100, 160, 255, 0.05));
+  border: 3px solid rgba(212, 175, 55, 0.7);
+  box-shadow: inset 0 0 40px rgba(150, 200, 255, 0.4), 0 20px 60px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  backdrop-filter: blur(1px);
+}
+
+.globe__scene {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.globe__tree {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -50%);
+  font-size: 84px;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.4));
+}
+
+.globe__ground {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 30%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(220, 235, 255, 0.95));
+  border-radius: 50% 50% 0 0 / 40% 40% 0 0;
+}
+
+.globe__flake {
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+  opacity: 0.9;
+  animation-name: globeFall;
+  animation-timing-function: ease-in;
+  animation-iteration-count: infinite;
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.8);
+}
+
+@keyframes globeFall {
+  0% { transform: translateY(0); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(260px); opacity: 0; }
+}
+
+.globe__shine {
+  position: absolute;
+  top: 8%;
+  left: 18%;
+  width: 34%;
+  height: 22%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255, 255, 255, 0.45), transparent 70%);
+  pointer-events: none;
+}
+
+.globe__base {
+  position: absolute;
+  bottom: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 62%;
+  height: 44px;
+  border-radius: 0 0 40% 40% / 0 0 100% 100%;
+  background: linear-gradient(180deg, #4a0e1c, #1a0308);
+  border: 2px solid rgba(212, 175, 55, 0.55);
+  z-index: -1;
+}
+
+@media (max-width: 480px) {
+  .globe { width: 220px; height: 220px; }
+  .globe__tree { font-size: 64px; }
+}

@@ -1,0 +1,32 @@
+:root {
+  --burgundy: #4a0e1c;
+  --burgundy-dark: #2b0710;
+  --red: #a31621;
+  --red-bright: #c8102e;
+  --gold: #d4af37;
+  --gold-light: #f0d77c;
+  --gold-soft: #e8c766;
+  --cream: #fdf6e3;
+  --white: #ffffff;
+  --snow: #eef4ff;
+
+  --bg-gradient: radial-gradient(
+      ellipse at 20% 0%,
+      rgba(163, 22, 33, 0.55),
+      transparent 60%
+    ),
+    radial-gradient(ellipse at 80% 100%, rgba(74, 14, 28, 0.85), transparent 55%),
+    linear-gradient(160deg, #1a0308 0%, #2b0710 40%, #4a0e1c 100%);
+
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+
+  --shadow-gold: 0 0 24px rgba(212, 175, 55, 0.35);
+  --shadow-soft: 0 10px 40px rgba(0, 0, 0, 0.45);
+
+  --transition: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}

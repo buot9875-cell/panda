@@ -1,0 +1,78 @@
+.tree {
+  position: relative;
+  width: 220px;
+  height: 300px;
+  margin: 0 auto;
+  filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.5));
+}
+
+.tree__star {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 34px;
+  color: var(--gold-light);
+  text-shadow: 0 0 18px var(--gold), 0 0 40px rgba(212, 175, 55, 0.6);
+  animation: starPulse 2.4s ease-in-out infinite;
+  z-index: 5;
+}
+
+@keyframes starPulse {
+  0%, 100% { transform: translateX(-50%) scale(1); opacity: 1; }
+  50% { transform: translateX(-50%) scale(1.15); opacity: 0.85; }
+}
+
+.tree__tier {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(160deg, #1f6b3a, #0e3a1f);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  border-radius: 6px;
+}
+
+.tree__tier--1 { top: 20px; width: 140px; height: 100px; }
+.tree__tier--2 { top: 90px; width: 180px; height: 110px; }
+.tree__tier--3 { top: 170px; width: 220px; height: 120px; }
+
+.tree__lights {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 30% 40%, var(--gold) 0 3px, transparent 4px),
+    radial-gradient(circle at 70% 60%, var(--red-bright) 0 3px, transparent 4px),
+    radial-gradient(circle at 50% 80%, var(--gold-light) 0 3px, transparent 4px),
+    radial-gradient(circle at 25% 75%, var(--gold) 0 2px, transparent 3px),
+    radial-gradient(circle at 75% 30%, var(--gold-light) 0 2px, transparent 3px);
+  animation: lightsBlink 2.5s ease-in-out infinite alternate;
+  opacity: 0.9;
+}
+
+@keyframes lightsBlink {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+
+.tree__trunk {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 26px;
+  height: 24px;
+  background: linear-gradient(180deg, #5a3418, #2e1809);
+  border-radius: 4px;
+}
+
+.tree__snow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 100%, rgba(255, 255, 255, 0.12), transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  .tree { transform: scale(0.8); }
+}
