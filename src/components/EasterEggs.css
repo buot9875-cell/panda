@@ -2,7 +2,7 @@
   position: fixed;
   left: 14px;
   bottom: 14px;
-  z-index: 90;
+  z-index: 9999;
   font-size: 20px;
   color: rgba(255, 255, 255, 0.35);
   transition: color var(--transition), transform var(--transition);
